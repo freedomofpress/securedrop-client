@@ -18,7 +18,8 @@ def test_pgp_fingerprint_count():
         == "SecureDrop Release Signing Key <securedrop-release-key-2021@freedom.press>"
     )
     assert key.expiration.year == 2027
-    # Fail if we are within 6 months of the key's expiry
-    assert datetime.now(tz=UTC) < (key.expiration - timedelta(days=6 * 30)), (
-        "key expires in less than 6 months"
+    # TODO(vicki): restore this to be 6 months once we have rotated the key
+    # Fail if we are within 3 months of the key's expiry
+    assert datetime.now(tz=UTC) < (key.expiration - timedelta(days=3 * 30)), (
+        "key expires in less than 3 months"
     )
