@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.0
+
+* Show drafts in source list sidebar and add filtering by drafts (#3762)
+* Update translations from Weblate (#3751)
+* Dependency updates
+  * Upgrade to Electron 45 (#3825)
+
 ## 1.7.1
 
 * Preload kernel modules required to support LUKS and Veracrypt export devices (#3773, #3775)
