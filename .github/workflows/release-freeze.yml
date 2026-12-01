@@ -1,0 +1,44 @@
+name: Release freeze
+# During the release process (when the version on main is an rc), main is
+# frozen and only PRs labeled "release-blocker" may be merged. PRs that move
+# the version out of rc (i.e. the final release or the next -alpha bump) are
+# allowed through without the label. See .github/scripts/release_freeze.py.
+on:
+  merge_group:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - labeled
+      - unlabeled
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith( github.ref, 'refs/heads/gh-readonly-queue/' ) }}
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+jobs:
+  release-freeze:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      # Full history so the merge group's base..head range is available.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check for release-blocker label during freeze
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/release_freeze.py
