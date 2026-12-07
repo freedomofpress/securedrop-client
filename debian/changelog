@@ -1,3 +1,9 @@
+securedrop-client (1.9.0~alpha) unstable; urgency=medium
+
+  * see changelog.md
+
+ -- SecureDrop Team <securedrop@freedom.press>  Mon, 07 Dec 2026 10:35:55 -0500
+
 securedrop-client (1.8.0) unstable; urgency=medium
 
   * see changelog.md
