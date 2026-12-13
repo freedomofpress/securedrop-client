@@ -95,7 +95,8 @@
         "unread": "Ungelesen",
         "read": "Gelesen",
         "unstarred": "Unmarkiert",
-        "all": "Alles"
+        "all": "Alles",
+        "drafts": "Entwürfe"
       },
       "search": {
         "placeholder": "Suchen"
@@ -139,7 +140,8 @@
       "encryptedMessage": "Verschlüsselte Nachricht",
       "toggleStar": "Markierung ändern",
       "encryptedFile": "Verschlüsselte Datei",
-      "selectSource": "Wähle {{designation}}"
+      "selectSource": "Wähle {{designation}}",
+      "draft": "Entwurf:"
     },
     "syncStatus": {
       "notloggedin": "Sync: Nicht angemeldet",
